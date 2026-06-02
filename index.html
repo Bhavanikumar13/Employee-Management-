@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enterprise EMS - Employee Management System</title>
+  <meta name="description" content="Centralized employee records, attendance biometrics, payroll, recruitment, projects, and security audit logs dashboard.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Floating Demo Switcher Banner -->
+  <div id="demo-selector-banner">
+    <div>⚡ ENTERPRISE EMS: Role Simulation Suite</div>
+    <div>
+      <label for="demo-role-select" style="color:rgba(255,255,255,0.7); margin-right:8px;">Switch Role Preview:</label>
+      <select id="demo-role-select">
+        <option value="admin">Admin Dashboard ( Alexander )</option>
+        <option value="hr">HR Manager ( Sarah )</option>
+        <option value="manager">Team Manager ( Marcus )</option>
+        <option value="employee">Standard Employee ( David )</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- A. LOGIN LAYOUT PANEL -->
+  <div id="login-layout">
+    <div class="login-body">
+      <!-- 1. Sign In Block -->
+      <div class="login-card" id="login-form-block">
+        <div style="text-align: center; margin-bottom: 30px;">
+          <h2 style="font-family: var(--font-display); font-size: 26px; font-weight: 800; color: #3b82f6;">⚡ ENTERPRISE EMS</h2>
+          <p style="color: var(--text-secondary); font-size: 13.5px; margin-top: 6px;">Sign in to corporate directory dashboard</p>
+        </div>
+        
+        <form id="form-login">
+          <div class="form-group">
+            <label for="login-username">Username or Email</label>
+            <input type="text" id="login-username" class="form-control" placeholder="admin@company.com" required value="admin@company.com">
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" class="form-control" placeholder="••••••••" required value="password">
+          </div>
+          
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+            <label style="font-size:12.5px; display:flex; align-items:center; gap:6px; cursor:pointer;">
+              <input type="checkbox" style="accent-color:var(--accent-blue);"> Remember connection
+            </label>
+            <a href="#" id="link-forgot-password" style="font-size:12.5px; color:var(--accent-blue); text-decoration:none; font-weight:600;">Forgot Password?</a>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 12px;">Sign In to System</button>
+        </form>
+
+        <div style="margin-top:20px; border-top: 1px solid rgba(255,255,255,0.06); padding-top:16px; font-size:12px; color:var(--text-secondary); text-align:center;">
+          Demo Accounts: Use password <strong>password</strong>
+        </div>
+      </div>
+
+      <!-- 2. Forgot Password Block -->
+      <div class="login-card" id="forgot-form-block" style="display:none;">
+        <div style="text-align: center; margin-bottom: 24px;">
+          <h2 style="font-family: var(--font-display); font-size: 24px; font-weight: 800; color: var(--accent-blue);">Reset Credentials</h2>
+          <p style="color: var(--text-secondary); font-size: 13px; margin-top: 6px;">Verify your identity to choose a new password</p>
+        </div>
+
+        <!-- Step 1: Input Email -->
+        <div id="forgot-email-step">
+          <form id="form-forgot-password">
+            <div class="form-group">
+              <label for="forgot-email">Registered Work Email</label>
+              <input type="email" id="forgot-email" class="form-control" placeholder="admin@company.com" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; margin-bottom:12px;">Generate Verification OTP</button>
+          </form>
+        </div>
+
+        <!-- Step 2: Input OTP & New Password -->
+        <div id="forgot-otp-step" style="display:none;">
+          <form id="form-verify-otp">
+            <div class="form-group">
+              <label for="reset-otp" style="color:var(--warning);">Verification OTP Code</label>
+              <input type="text" id="reset-otp" class="form-control" placeholder="Enter 4-digit code" required>
+              <span style="font-size:11px; color:var(--text-secondary); margin-top:4px; display:block;">Check notification bell at demo top bar to view OTP.</span>
+            </div>
+            <div class="form-group">
+              <label for="reset-new-password">Choose New Password</label>
+              <input type="password" id="reset-new-password" class="form-control" placeholder="Minimum 6 characters" required minlength="6">
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; margin-bottom:12px;">Update Password</button>
+          </form>
+        </div>
+
+        <div style="text-align:center; margin-top:16px;">
+          <a href="#" id="link-back-login" style="font-size:12.5px; color:var(--text-secondary); text-decoration:none;">Back to Sign In</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B. SPA MAIN LAYOUT -->
+  <div id="app-layout" style="display: none;">
+    <!-- 1. Sidebar Nav -->
+    <aside id="sidebar">
+      <div>
+        <div class="brand-section">
+          <span style="font-size:24px;">⚡</span>
+          <span class="brand-logo">Enterprise EMS</span>
+        </div>
+        
+        <nav>
+          <ul class="nav-list">
+            <li><a href="#dashboard" class="nav-item active" data-tab="dashboard"><span>📊</span> Dashboard Overview</a></li>
+            <li><a href="#employees" class="nav-item" data-tab="employees"><span>👥</span> Employee Directory</a></li>
+            <li><a href="#attendance" class="nav-item" data-tab="attendance"><span>⏱️</span> Attendance Punch</a></li>
+            <li><a href="#leaves" class="nav-item" data-tab="leaves"><span>🏝️</span> Leave Requests</a></li>
+            <li><a href="#payroll" class="nav-item" data-tab="payroll"><span>💵</span> Payroll Ledgers</a></li>
+            <li><a href="#performance" class="nav-item" data-tab="performance"><span>📈</span> Performance KPIs</a></li>
+            <li><a href="#projects" class="nav-item" data-tab="projects"><span>📋</span> Projects & Tasks</a></li>
+            <li><a href="#recruitment" class="nav-item" data-tab="recruitment"><span>💼</span> Recruitment Hub</a></li>
+            <li><a href="#security" class="nav-item" data-tab="security"><span>🔒</span> Security Console</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="nav-item" id="btn-logout" style="width: 100%; border: none; background: none; text-align: left;">
+          <span>🚪</span> Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- 2. Header Bar -->
+    <header id="header">
+      <div class="header-left">
+        <div class="search-bar">
+          <span>🔍</span>
+          <input type="text" placeholder="Search directory, projects, tasks...">
+        </div>
+      </div>
+
+      <div class="header-right">
+        <!-- Check-in status display -->
+        <div class="quick-status-widget" id="quick-status-widget">
+          <span class="pulse-dot"></span>
+          <span class="status-text" style="font-weight:600;">Offline</span>
+        </div>
+
+        <!-- Notifications Bell dropdown container -->
+        <div class="notification-bell-container">
+          <button class="icon-btn" id="notif-bell-btn">
+            <span>🔔</span>
+            <span class="badge-dot" id="notifications-unread-badge" style="display:none;"></span>
+          </button>
+          
+          <div class="notifications-dropdown" id="notifications-dropdown">
+            <h4 style="margin-bottom:12px; font-family:var(--font-display); border-bottom:1px solid rgba(255,255,255,0.06); padding-bottom:8px;">Recent Notifications</h4>
+            <div class="notification-list" id="notifications-list">
+              <!-- list entries dynamically rendered -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Profile display card -->
+        <div class="user-profile-widget">
+          <img class="avatar" id="header-avatar" src="" alt="avatar">
+          <div class="user-meta">
+            <span class="name" id="header-user-name">Loading...</span>
+            <span class="role" id="header-user-role">Loading...</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 3. SPA Main View Workspaces -->
+    <main id="main-content">
+      
+      <!-- TAB 1: Dashboard Overview -->
+      <section id="dashboard-section" class="dashboard-section active">
+        <div class="section-header">
+          <div class="section-title">
+            <h1>Executive Summary Dashboard</h1>
+            <p>Real-time analytics and workforce status indices.</p>
+          </div>
+        </div>
+        <div id="dashboard-canvas-content">
+          <!-- Dynamic widgets and SVG charts injected -->
+        </div>
+      </section>
+
+      <!-- TAB 2: Employee Directory -->
+      <section id="employees-section" class="dashboard-section">
+        <div class="section-header">
+          <div class="section-title">
+            <h1>Corporate Workforce Directory</h1>
+            <p>Access department channels, designations, and active staff files.</p>
+          </div>
+        </div>
+        <div id="employees-list-container">
+          <!-- Directory table -->
+        </div>
+      </section>
+
+      <!-- TAB 3: Attendance Punch -->
+      <section id="attendance-section" class="dashboard-section">
+        <div class="section-header">
+          <div class="section-title">
+            <h1>Verification & Punch Terminal</h1>
+            <p>Clock shifts using biometric face/fingerprint validation.</p>
+          </div>
+        </div>
+        <div id="attendance-tab-container">
+          <!-- Punch cards and log lists -->
+        </div>
+      </section>
+
+      <!-- TAB 4: Leave Manager -->
+      <section id="leaves-section" class="dashboard-section">
+        <div class="section-header">
+          <div class="section-title">
+            <h1>Leave & Vacation Planner</h1>
+            <p>Submit request parameters, track balances, and verify manager audits.</p>
+          </div>
+        </div>
+        <div id="leaves-tab-container">
+          <!-- Leave forms and status rows -->
+        </div>
+      </section>
+
+      <!-- TAB 5: Payroll Hub -->
+      <section id="payroll-section" class="dashboard-section">
+        <div class="section-header">
+          <div class="section-title">
+            <h1>Ledgers & Payslip Hub</h1>
+            <p>Generate monthly salary breakdowns, tax withholdings, and printable advices.</p>
+          </div>
+        </div>
+        <div id="payroll-tab-container">
+          <!-- Payroll batch run forms & historical grids -->
+        </div>
+      </section>
+
+      <!-- TAB 6: Performance reviews -->
+      <section id="performance-section" class="dashboard-section">
+        <div class="section-header">
+          <div class="section-title">
+            <h1>KPI & Quality Audits</h1>
+            <p>Review star rating distributions, goal completions, and productivity metrics.</p>
+          </div>
+        </div>
+        <div id="performance-tab-container">
+          <!-- star logs and manager KPIs -->
+        </div>
+      </section>
+
+      <!-- TAB 7: Projects & Tasks Kanban -->
+      <section id="projects-section" class="dashboard-section">
+        <div class="section-header">
+          <div class="section-title">
+            <h1>Workforce Task Allocation</h1>
+            <p>Kanban tracking for team objectives, project code tasks, and deadlines.</p>
+          </div>
+        </div>
+        <div id="projects-tab-container">
+          <!-- Task columns -->
+        </div>
+      </section>
+
+      <!-- TAB 8: Recruitment & Onboarding -->
+      <section id="recruitment-section" class="dashboard-section">
+        <div class="section-header">
+          <div class="section-title">
+            <h1>Recruitment & Talent Pipeline</h1>
+            <p>Publish job openings, manage interviews, and select files for onboarding.</p>
+          </div>
+        </div>
+        <div id="recruitment-tab-container">
+          <!-- pipelines -->
+        </div>
+      </section>
+
+      <!-- TAB 9: Security Audit Console -->
+      <section id="security-section" class="dashboard-section">
+        <div class="section-header">
+          <div class="section-title">
+            <h1>System Security & Operations</h1>
+            <p>Track intrusion telemetry, database integrity hashes, and create backup logs.</p>
+          </div>
+        </div>
+        <div id="security-tab-container">
+          <!-- Terminal console & trigger buttons -->
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- C. MODAL FORM DIALOGS OVERLAYS -->
+
+  <!-- Modal 1: Biometric Verification Fingerprint Scanner -->
+  <div class="modal-overlay" id="biometric-verification-modal">
+    <div class="modal-container" style="max-width:400px;">
+      <div class="modal-header">
+        <span class="modal-title" id="biometric-modal-action-title">Continuous Verification</span>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="biometric-scanner-box">
+        <div class="biometric-scanner-ring" id="biometric-scanner-ring">
+          <div class="scan-line"></div>
+          <span class="scanner-icon">☝️</span>
+        </div>
+        <p style="text-align:center; font-weight:600; color:var(--text-primary); margin-top:10px;">Tap Fingerprint Scanner to Verify Identity</p>
+        <p style="text-align:center; font-size:12px; color:var(--text-secondary); margin-top:8px;">Verifying location coordinates & hardware integrity...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Add Employee -->
+  <div class="modal-overlay" id="add-employee-modal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <span class="modal-title">Register Workforce Associate</span>
+        <button class="modal-close">&times;</button>
+      </div>
+      <form id="form-add-employee">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="emp-name">Full Name</label>
+            <input type="text" id="emp-name" class="form-control" placeholder="Alice Smith" required>
+          </div>
+          <div class="form-group">
+            <label for="emp-email">Corporate Email</label>
+            <input type="email" id="emp-email" class="form-control" placeholder="alice@company.com" required>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="emp-title">Job Title (Designation)</label>
+            <input type="text" id="emp-title" class="form-control" placeholder="QA Analyst" required>
+          </div>
+          <div class="form-group">
+            <label for="emp-salary">Annual Gross Salary ($)</label>
+            <input type="number" id="emp-salary" class="form-control" placeholder="85000" required>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="emp-dept">Department</label>
+            <select class="form-select" id="emp-dept">
+              <option value="dept-eng">Engineering</option>
+              <option value="dept-hr">Human Resources</option>
+              <option value="dept-sales">Sales & Marketing</option>
+              <option value="dept-design">Product Design</option>
+              <option value="dept-finance">Finance</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="emp-branch">Office Branch</label>
+            <select class="form-select" id="emp-branch">
+              <option value="br-01">New York (HQ)</option>
+              <option value="br-02">San Francisco</option>
+              <option value="br-03">London</option>
+              <option value="br-04">Tokyo</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="emp-role">Access Authorization Level (Role)</label>
+          <select class="form-select" id="emp-role">
+            <option value="employee">Standard Employee</option>
+            <option value="manager">Team Manager</option>
+            <option value="hr">HR Manager</option>
+            <option value="admin">System Administrator</option>
+          </select>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:12px; margin-top:24px;">
+          <button type="button" class="btn btn-secondary modal-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Account</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 3: Request Leave Time Off -->
+  <div class="modal-overlay" id="request-leave-modal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <span class="modal-title">Request Time Off Leave</span>
+        <button class="modal-close">&times;</button>
+      </div>
+      <form id="form-request-leave">
+        <div class="form-group">
+          <label for="leave-type">Leave Category</label>
+          <select class="form-select" id="leave-type">
+            <option value="Annual">Annual Paid Leave</option>
+            <option value="Sick">Sick Leave</option>
+            <option value="Casual">Casual Personal Leave</option>
+          </select>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="leave-start">Start Date</label>
+            <input type="date" id="leave-start" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="leave-end">End Date</label>
+            <input type="date" id="leave-end" class="form-control" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="leave-reason">Reason/Description</label>
+          <textarea id="leave-reason" class="form-control" rows="3" placeholder="Brief note on leave plans..." required></textarea>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:12px; margin-top:20px;">
+          <button type="button" class="btn btn-secondary modal-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">Submit Application</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 4: Relocate Employee -->
+  <div class="modal-overlay" id="relocate-employee-modal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <span class="modal-title">Relocate Employee</span>
+        <button class="modal-close">&times;</button>
+      </div>
+      <form id="form-relocate-employee">
+        <input type="hidden" id="relocate-emp-id">
+        <div style="margin-bottom: 20px; background:rgba(255,255,255,0.03); padding:12px; border-radius: var(--radius-sm); border: var(--glass-border);">
+          <span>Relocating associate: </span><strong id="relocate-emp-name" style="color:var(--accent-blue);">Name</strong>
+        </div>
+        <div class="form-group">
+          <label for="relocate-dept">Assign New Department</label>
+          <select class="form-select" id="relocate-dept">
+            <option value="dept-eng">Engineering</option>
+            <option value="dept-hr">Human Resources</option>
+            <option value="dept-sales">Sales & Marketing</option>
+            <option value="dept-design">Product Design</option>
+            <option value="dept-finance">Finance</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="relocate-branch">Assign New Office Branch</label>
+          <select class="form-select" id="relocate-branch">
+            <option value="br-01">New York (HQ)</option>
+            <option value="br-02">San Francisco</option>
+            <option value="br-03">London</option>
+            <option value="br-04">Tokyo</option>
+          </select>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:12px; margin-top:24px;">
+          <button type="button" class="btn btn-secondary modal-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">Process Relocation</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 5: Promote Employee -->
+  <div class="modal-overlay" id="promote-employee-modal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <span class="modal-title">Promote & Revise Salary</span>
+        <button class="modal-close">&times;</button>
+      </div>
+      <form id="form-promote-employee">
+        <input type="hidden" id="promote-emp-id">
+        <div style="margin-bottom: 20px; background:rgba(255,255,255,0.03); padding:12px; border-radius: var(--radius-sm); border: var(--glass-border); line-height: 1.4;">
+          <div>Associate: <strong id="promote-emp-name" style="color:var(--accent-blue);">Name</strong></div>
+          <div style="font-size:12.5px; color:var(--text-secondary);">Current: <span id="promote-current-title">Title</span> | Salary: <span id="promote-current-salary">$0</span></div>
+        </div>
+        <div class="form-group">
+          <label for="promote-new-title">New Job Title</label>
+          <input type="text" id="promote-new-title" class="form-control" required>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="promote-new-salary">New Gross Salary ($)</label>
+            <input type="number" id="promote-new-salary" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="promote-new-role">Authorization Level</label>
+            <select class="form-select" id="promote-new-role">
+              <option value="employee">Standard Employee</option>
+              <option value="manager">Team Manager</option>
+              <option value="hr">HR Manager</option>
+              <option value="admin">System Administrator</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:12px; margin-top:24px;">
+          <button type="button" class="btn btn-secondary modal-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">Process Promotion</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 6: Exit Interview (Resignation/Deactivation process) -->
+  <div class="modal-overlay" id="exit-interview-modal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <span class="modal-title" style="color:var(--danger);">Deactivate Account / Process Resignation</span>
+        <button class="modal-close">&times;</button>
+      </div>
+      <form id="form-exit-interview">
+        <input type="hidden" id="exit-emp-id">
+        <div style="margin-bottom: 20px; background:rgba(255,255,255,0.03); padding:12px; border-radius: var(--radius-sm); border: var(--glass-border);">
+          <span>Processing exit for: </span><strong id="exit-emp-name" style="color:var(--danger);">Name</strong>
+        </div>
+        <div class="form-group">
+          <label for="exit-notes">Exit Interview Remarks & Final Settlement Details</label>
+          <textarea id="exit-notes" class="form-control" rows="4" placeholder="Document reason for departure, returned resources, and final pay checks..." required></textarea>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:12px; margin-top:24px;">
+          <button type="button" class="btn btn-secondary modal-cancel">Cancel</button>
+          <button type="submit" class="btn btn-danger">Approve Exit & Deactivate</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 7: Create Performance KPI Assessment -->
+  <div class="modal-overlay" id="create-assessment-modal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <span class="modal-title">Performance KPI Assessment</span>
+        <button class="modal-close">&times;</button>
+      </div>
+      <form id="form-create-assessment">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="perf-emp-id">Select Employee</label>
+            <select class="form-select" id="perf-emp-id">
+              <option value="EMP-004">David Miller</option>
+              <option value="EMP-005">Jane Doe</option>
+              <option value="EMP-006">Emily Watson</option>
+              <option value="EMP-007">Kenji Sato</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="perf-period">Audit Period</label>
+            <select class="form-select" id="perf-period">
+              <option value="Q1 2026">Q1 2026</option>
+              <option value="Q2 2026">Q2 2026</option>
+            </select>
+          </div>
+        </div>
+        <div style="background:rgba(255,255,255,0.02); padding:16px; border-radius:var(--radius-md); border:var(--glass-border); margin-bottom:16px;">
+          <h4 style="font-size:12px; text-transform:uppercase; margin-bottom:12px; color:var(--text-secondary);">Score Metrics (0-100)</h4>
+          <div class="form-grid">
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="perf-quality">Quality of Work</label>
+              <input type="number" id="perf-quality" class="form-control" min="0" max="100" placeholder="90" required>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="perf-delivery">Timeliness & Delivery</label>
+              <input type="number" id="perf-delivery" class="form-control" min="0" max="100" placeholder="85" required>
+            </div>
+          </div>
+          <div class="form-group" style="margin-top:12px; margin-bottom:0;">
+            <label for="perf-teamwork">Collaboration & Teamwork</label>
+            <input type="number" id="perf-teamwork" class="form-control" min="0" max="100" placeholder="95" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="perf-feedback">Feedback & Development Plan</label>
+          <textarea id="perf-feedback" class="form-control" rows="3" placeholder="Provide actionable manager review comments..." required></textarea>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:12px; margin-top:20px;">
+          <button type="button" class="btn btn-secondary modal-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">Publish Review</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 8: Create Project -->
+  <div class="modal-overlay" id="create-project-modal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <span class="modal-title">Initialize Corporate Project</span>
+        <button class="modal-close">&times;</button>
+      </div>
+      <form id="form-create-project">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="proj-name">Project Title</label>
+            <input type="text" id="proj-name" class="form-control" placeholder="Phoenix Mobile Integration" required>
+          </div>
+          <div class="form-group">
+            <label for="proj-code">Project Code</label>
+            <input type="text" id="proj-code" class="form-control" placeholder="PHX-MOB" required>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="proj-budget">Project Budget ($)</label>
+            <input type="number" id="proj-budget" class="form-control" placeholder="150000" required>
+          </div>
+          <div class="form-group">
+            <label for="proj-deadline">Completion Deadline</label>
+            <input type="date" id="proj-deadline" class="form-control" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="proj-desc">Scope Description</label>
+          <textarea id="proj-desc" class="form-control" rows="3" placeholder="Define project milestones and resource requirements..." required></textarea>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:12px; margin-top:20px;">
+          <button type="button" class="btn btn-secondary modal-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">Initialize Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 9: Assign Task -->
+  <div class="modal-overlay" id="assign-task-modal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <span class="modal-title">Assign Project Task</span>
+        <button class="modal-close">&times;</button>
+      </div>
+      <form id="form-assign-task">
+        <div class="form-group">
+          <label for="task-project-id">Target Project</label>
+          <select class="form-select" id="task-project-id">
+            <!-- options seeded dynamically -->
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="task-title">Task Title</label>
+          <input type="text" id="task-title" class="form-control" placeholder="Optimize database indexing" required>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="task-assignee-id">Assignee Employee</label>
+            <select class="form-select" id="task-assignee-id">
+              <!-- options seeded dynamically -->
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="task-priority">Priority Level</label>
+            <select class="form-select" id="task-priority">
+              <option value="High">High Priority</option>
+              <option value="Medium">Medium Priority</option>
+              <option value="Low">Low Priority</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="task-deadline">Completion Deadline</label>
+          <input type="date" id="task-deadline" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label for="task-desc">Task Description</label>
+          <textarea id="task-desc" class="form-control" rows="3" placeholder="Define requirements and deliverable benchmarks..."></textarea>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:12px; margin-top:20px;">
+          <button type="button" class="btn btn-secondary modal-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">Allocate Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 10: Create Job Openings -->
+  <div class="modal-overlay" id="add-job-modal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <span class="modal-title">Create Job Vacancy Listing</span>
+        <button class="modal-close">&times;</button>
+      </div>
+      <form id="form-add-job">
+        <div class="form-group">
+          <label for="job-title">Job Title</label>
+          <input type="text" id="job-title" class="form-control" placeholder="Senior DevOps Engineer" required>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="job-dept">Target Department</label>
+            <select class="form-select" id="job-dept">
+              <option value="dept-eng">Engineering</option>
+              <option value="dept-hr">Human Resources</option>
+              <option value="dept-sales">Sales & Marketing</option>
+              <option value="dept-design">Product Design</option>
+              <option value="dept-finance">Finance</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="job-branch">Office Location</label>
+            <select class="form-select" id="job-branch">
+              <option value="br-01">New York (HQ)</option>
+              <option value="br-02">San Francisco</option>
+              <option value="br-03">London</option>
+              <option value="br-04">Tokyo</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="job-desc">Job Scope & Requirements</label>
+          <textarea id="job-desc" class="form-control" rows="4" placeholder="Detail skills, technology stacks, and key responsibilities..." required></textarea>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:12px; margin-top:20px;">
+          <button type="button" class="btn btn-secondary modal-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">Publish Job Opening</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 11: Onboard Candidate Form -->
+  <div class="modal-overlay" id="onboard-candidate-modal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <span class="modal-title" style="color:var(--success);">🚀 Onboard Selected Candidate</span>
+        <button class="modal-close">&times;</button>
+      </div>
+      <form id="form-onboard-candidate">
+        <input type="hidden" id="onboard-cand-id">
+        <div style="margin-bottom: 20px; background:rgba(255,255,255,0.03); padding:12px; border-radius: var(--radius-sm); border: var(--glass-border); line-height:1.4;">
+          <div>Candidate Name: <strong id="onboard-cand-name" style="color:var(--success);">Name</strong></div>
+          <div style="font-size:12.5px; color:var(--text-secondary);">Email: <span id="onboard-cand-email">email@xyz.com</span></div>
+        </div>
+        <div class="form-group">
+          <label for="onboard-title">Assign Job Title (Designation)</label>
+          <input type="text" id="onboard-title" class="form-control" required>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="onboard-dept">Department</label>
+            <select class="form-select" id="onboard-dept">
+              <option value="dept-eng">Engineering</option>
+              <option value="dept-hr">Human Resources</option>
+              <option value="dept-sales">Sales & Marketing</option>
+              <option value="dept-design">Product Design</option>
+              <option value="dept-finance">Finance</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="onboard-branch">Office Branch</label>
+            <select class="form-select" id="onboard-branch">
+              <option value="br-01">New York (HQ)</option>
+              <option value="br-02">San Francisco</option>
+              <option value="br-03">London</option>
+              <option value="br-04">Tokyo</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="onboard-salary">Contract Yearly Gross Salary ($)</label>
+          <input type="number" id="onboard-salary" class="form-control" placeholder="90000" required>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:12px; margin-top:24px;">
+          <button type="button" class="btn btn-secondary modal-cancel">Cancel</button>
+          <button type="submit" class="btn btn-success">Finalize Onboarding Profile</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Global Alert Toast Element -->
+  <div class="alert-toast" id="global-toast"></div>
+
+  <!-- Application Bootstrap entry point script -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
